@@ -150,6 +150,28 @@ Calibration takes about 7 s per timestep with *N* = 100 on one A40, so about
 The flow-matching experiments (Tables 2–3: CelebA and AFHQ-Cat, built on
 Flower) are not part of this repository.
 
+### Additional experiments
+
+Each script in [`expes/`](expes) is one standalone experiment. Run it from the
+repository root; it writes to `results/expes/<script name>/`. The SIMCA weights
+in the last column must be calibrated first with `calibration.py --calibration backward`
+(*N* = 100 for FFHQ, 50 for ImageNet).
+
+| Script | Question | Weights needed |
+|---|---|---|
+| `noise_misspecification.py --task <task>` | What if the observations are noisier or cleaner than assumed? | FFHQ, *K* = 1000 |
+| `kernel_misspecification.py` | What if the blur kernel is not the assumed one? | FFHQ Gaussian deblurring, *K* = 1000 |
+| `noise_sweep_calibration.py` | How do the weights change with the noise level? | – |
+| `single_image_calibration.py --dataset <dataset>` | How much do the weights depend on the calibration images? | – |
+| `single_image_metrics.py` | What is the reconstruction quality with a single calibration image? | FFHQ, *K* = 50, and the output of `single_image_calibration.py` |
+| `schedule_transfer.py --target <dataset> --source <dataset>` | Do the weights transfer between FFHQ and ImageNet? | Both datasets, *K* = 50 |
+| `baseline_schedules.py` | How do the guidance weights of DPS compare with SIMCA's? | FFHQ, *K* = 1000 |
+
+The two misspecification scripts and `schedule_transfer.py` save the
+reconstructions without computing metrics. `single_image_metrics.py` also needs
+`pip install lpips`, and [cmmd-pytorch](https://github.com/sayakpaul/cmmd-pytorch)
+for its `--cmmd` option.
+
 ## Setup
 
 1. **Python environment**
@@ -233,6 +255,7 @@ sample_condition.py        Posterior sampling + per-image metrics on the test im
 demo.py                    Calibrate + sample on a few FFHQ images
 prepare_data.py            Builds the image/observation tensors (Setup step 4)
 run_demo.sh, cmd/          Slurm scripts for the demo and the FFHQ experiments
+expes/                     Additional experiments, one standalone script each
 guided_diffusion/
   condition_methods.py       Measurement terms (DPS, ΠGDM, TMPD), uncalibrated and calibrated
   gaussian_diffusion.py      Samplers (DDPM, DDIM, Euler–Maruyama, Euler ODE)
