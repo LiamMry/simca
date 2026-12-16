@@ -15,7 +15,22 @@ model. The calibrated weights give state-of-the-art reconstructions and let
 diffusion samplers go from 1000 to 50 steps with no significant loss in
 quality.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/visuals/teaser_dark.webp">
+  <img src="assets/visuals/teaser_light.webp" width="100%" alt="Five inverse problems solved in 50 steps with SIMCA, with the fitted guidance weight at each step">
+</picture>
+
+*Five inverse problems on FFHQ, each solved in 50 steps with the DPS measurement
+term and the weights fitted by SIMCA. Top: measurements. Middle: estimate of the
+clean image at each step. Bottom: the fitted measurement-guidance weight
+w<sub>f,t</sub>, which grows by six to eight orders of magnitude during sampling.*
+
 ## Method
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/visuals/method_dark.png">
+  <img src="assets/visuals/method_light.png" width="100%" alt="Method: take N calibration pairs, fit two weights per timestep by least squares, then sample new measurements with these weights">
+</picture>
 
 At each timestep *t*, the conditional prediction is approximated by a
 weighted sum of the unconditional network output **u**<sub>θ</sub> and a
@@ -65,6 +80,16 @@ The guidance methods are in
 [`guided_diffusion/condition_methods.py`](guided_diffusion/condition_methods.py).
 The samplers (DDPM, DDIM, Euler–Maruyama, Euler ODE) are in
 [`guided_diffusion/gaussian_diffusion.py`](guided_diffusion/gaussian_diffusion.py).
+
+## Results
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/visuals/results_dark.jpg">
+  <img src="assets/visuals/results_light.jpg" width="100%" alt="Measurement, SIMCA reconstruction and ground truth for five tasks on FFHQ">
+</picture>
+
+*Selected FFHQ test images, reconstructed by SIMCA with the DPS term in 50 steps
+(weights fitted on N = 100 calibration images).*
 
 ## Quick demo
 
@@ -264,6 +289,7 @@ guided_diffusion/
 configs_ffhq/, configs_imagenet/   Model, diffusion and task configs
 assets/masks/              The paper's exact inpainting masks
 assets/operators/          The paper's fixed blur kernels
+assets/visuals/            Figures of this README and the project page
 data/, util/               Dataset loader and helpers (from upstream DPS)
 ```
 
