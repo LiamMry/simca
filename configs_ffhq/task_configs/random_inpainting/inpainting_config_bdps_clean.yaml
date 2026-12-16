@@ -1,0 +1,22 @@
+conditioning:
+  method: bdps_clean
+  params:
+    scale: 1.0
+
+data:
+  name: ffhq_daps
+  root: datasets/ffhq/inference
+  task_name: random_inpainting
+measurement:
+  operator:
+    name: random_inpainting
+  mask_opt:
+    mask_type: random
+    # mask_len_range: !!python/tuple [128, 129]  # for box
+    mask_prob_range: !!python/tuple [0.70, 0.71]  # fraction of pixels dropped
+    image_size: 256
+
+
+  noise:
+    name: gaussian
+    sigma: 0.05

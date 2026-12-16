@@ -1,0 +1,10 @@
+# Direct dependencies, pinned to the environment the paper's experiments ran in
+# (Python 3.8). Install torch/torchvision separately for your CUDA version, see README.
+matplotlib==3.6.0
+numpy==1.23.3
+packaging==21.3
+Pillow==9.2.0
+PyYAML==6.0.2
+scikit-image==0.20.0
+scipy==1.9.1
+tqdm==4.64.1

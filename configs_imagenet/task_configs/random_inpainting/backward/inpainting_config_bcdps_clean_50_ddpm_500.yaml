@@ -1,0 +1,26 @@
+conditioning:
+  method: bdcdps_clean
+  params:
+    scale: 1.0
+    a_star_p: calibration_weights/imagenet/calibration_backward/random_inpainting/bdps_clean/a_star_p_500_50_ddpm.pth
+    a_star_l: calibration_weights/imagenet/calibration_backward/random_inpainting/bdps_clean/a_star_l_500_50_ddpm.pth
+
+
+data:
+  name: imagenet
+  root: datasets/imagenet/inference
+  task_name: random_inpainting
+
+measurement:
+  operator:
+    name: random_inpainting
+  mask_opt:
+    mask_type: random
+    # mask_len_range: !!python/tuple [128, 129]  # for box
+    mask_prob_range: !!python/tuple [0.70, 0.71]  # fraction of pixels dropped
+    image_size: 256
+
+
+  noise:
+    name: gaussian
+    sigma: 0.05

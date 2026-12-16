@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.mypy_cache/
+
+# External repos cloned per README (not vendored here)
+bkse/
+motionblur/
+
+# Pretrained checkpoints (download separately, see README)
+models/*.pt
+
+# Local run outputs
+results/
+*.error
+*.output
+
+# Calibration coefficients fit locally by calibration.py / demo.py
+calibration_weights/
+
+# Editor / local config
+.vscode/
+.claude/
+.idea/
+
+# Data tensors built by prepare_data.py
+datasets/

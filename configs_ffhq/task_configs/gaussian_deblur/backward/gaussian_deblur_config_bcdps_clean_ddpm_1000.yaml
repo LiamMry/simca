@@ -1,0 +1,21 @@
+conditioning:
+  method: bdcdps_clean
+  params:
+    scale: 1.0
+    a_star_p: calibration_weights/ffhq_daps/calibration_backward/gaussian_blur/bdps_clean/a_star_p_1000_100_ddpm.pth
+    a_star_l: calibration_weights/ffhq_daps/calibration_backward/gaussian_blur/bdps_clean/a_star_l_1000_100_ddpm.pth
+
+data:
+  name: ffhq_daps
+  root: datasets/ffhq/inference
+  task_name: gaussian_blur
+
+measurement:
+  operator:
+    name: gaussian_blur
+    kernel_size: 61
+    intensity: 3.0
+
+  noise:
+    name: gaussian
+    sigma: 0.05

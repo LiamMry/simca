@@ -1,0 +1,19 @@
+conditioning:
+  method: bdps_clean
+  params:
+    scale: 0.4
+
+data:
+  name: imagenet
+  root: datasets/imagenet/inference
+  task_name: gaussian_blur
+
+measurement:
+  operator:
+    name: gaussian_blur
+    kernel_size: 61
+    intensity: 3.0
+  
+  noise: 
+    name: gaussian
+    sigma: 0.05

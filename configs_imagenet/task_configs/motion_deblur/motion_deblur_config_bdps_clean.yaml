@@ -1,0 +1,19 @@
+conditioning:
+  method: bdps_clean
+  params:
+    scale: 0.6
+
+data:
+  name: imagenet
+  root: datasets/imagenet/inference
+  task_name: motion_blur
+
+measurement:
+  operator:
+    name: motion_blur
+    kernel_size: 61
+    intensity: 0.5
+
+  noise: 
+    name: gaussian
+    sigma: 0.05

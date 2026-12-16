@@ -1,0 +1,21 @@
+conditioning:
+  method: bdcdps_clean
+  params:
+    scale: 1.0
+    a_star_p: calibration_weights/ffhq_daps/calibration_backward/super_resolution/bdps_clean/a_star_p_50_100_ddpm.pth
+    a_star_l: calibration_weights/ffhq_daps/calibration_backward/super_resolution/bdps_clean/a_star_l_50_100_ddpm.pth
+
+data:
+  name: ffhq_daps
+  root: datasets/ffhq/inference
+  task_name: super_resolution
+
+measurement:
+  operator:
+    name: super_resolution
+    in_shape: !!python/tuple [1, 3, 256, 256]
+    scale_factor: 4
+
+  noise:
+    name: gaussian
+    sigma: 0.05

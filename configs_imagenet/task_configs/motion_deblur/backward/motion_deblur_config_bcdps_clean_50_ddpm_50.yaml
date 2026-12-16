@@ -1,0 +1,21 @@
+conditioning:
+  method: bdcdps_clean
+  params:
+    scale: 1.0
+    a_star_p: calibration_weights/imagenet/calibration_backward/motion_blur/bdps_clean/a_star_p_50_50_ddpm.pth
+    a_star_l: calibration_weights/imagenet/calibration_backward/motion_blur/bdps_clean/a_star_l_50_50_ddpm.pth
+
+data:
+  name: imagenet
+  root: datasets/imagenet/inference
+  task_name: motion_blur
+
+measurement:
+  operator:
+    name: motion_blur
+    kernel_size: 61
+    intensity: 0.5
+  
+  noise: 
+    name: gaussian
+    sigma: 0.05
