@@ -5,7 +5,7 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2610.03503-b31b1b.svg)](https://arxiv.org/abs/2610.03503)
 [![Project page](https://img.shields.io/badge/Project-page-2370cd.svg)](https://liammry.github.io/simca/)
 
-Official code for the diffusion experiments of the paper (ICLR 2027).
+Official code for the diffusion experiments of the paper (Accepted at ICLR 2027).
 
 Training-free posterior samplers such as DPS add a measurement-guidance term
 to a pretrained unconditional model, weighted by hand-tuned guidance weights.
