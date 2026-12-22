@@ -3,8 +3,9 @@
 **Liam Moroy, Jean-François Giovannelli, Yoann Altmann, Steve McLaughlin, Frédéric Champagnat, Guillaume Bourmaud**
 
 [![arXiv](https://img.shields.io/badge/arXiv-2610.03503-b31b1b.svg)](https://arxiv.org/abs/2610.03503)
+[![Project page](https://img.shields.io/badge/Project-page-2370cd.svg)](https://liammry.github.io/simca/)
 
-Official code for the diffusion experiments of the paper (under review at ICLR 2027).
+Official code for the diffusion experiments of the paper (ICLR 2027).
 
 Training-free posterior samplers such as DPS add a measurement-guidance term
 to a pretrained unconditional model, weighted by hand-tuned guidance weights.
@@ -296,11 +297,11 @@ data/, util/               Dataset loader and helpers (from upstream DPS)
 ## Citation
 
 ```bibtex
-@article{moroy2026guidance,
-  title   = {Getting Your Guidance Weights Right in Diffusion and Flow-Matching Posterior Sampling},
-  author  = {Moroy, Liam and Giovannelli, Jean-Fran{\c{c}}ois and Altmann, Yoann and McLaughlin, Steve and Champagnat, Fr{\'e}d{\'e}ric and Bourmaud, Guillaume},
-  journal = {arXiv preprint arXiv:2610.03503},
-  year    = {2026}
+@inproceedings{moroy2027guidance,
+  title     = {Getting Your Guidance Weights Right in Diffusion and Flow-Matching Posterior Sampling},
+  author    = {Moroy, Liam and Giovannelli, Jean-Fran{\c{c}}ois and Altmann, Yoann and McLaughlin, Steve and Champagnat, Fr{\'e}d{\'e}ric and Bourmaud, Guillaume},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
 }
 ```
 
